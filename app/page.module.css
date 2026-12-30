@@ -1,34 +1,251 @@
-.section {
-  margin-top: 2.75rem;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding-top: 32px;
 }
 
-.footer {
-  margin-top: 3.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+.hero h1 {
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.037em;
+}
+
+.intro {
+  max-width: 54ch;
+  margin-top: 24px;
+  font-size: 18px;
+  letter-spacing: -0.1px;
+}
+
+.scan {
+  margin: 0;
+  text-align: center;
+}
+
+.scan img {
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: min(68svh, 640px);
+  object-fit: contain;
+}
+
+.scan figcaption {
+  max-width: 44ch;
+  margin: 20px auto 0;
+  color: var(--ink-subtle);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.section {
+  padding-top: var(--section);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.project {
+  isolation: isolate; /* keeps the click overlay below the sticky header */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.project:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+}
+
+/* The two projects with pictures take the full width. */
+.project[data-project="heritage-3d-scans"],
+.project[data-project="teewangmai"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.project[data-project="teewangmai"] {
+  overflow: hidden;
+}
+
+.project[data-project="teewangmai"] .cover {
+  height: 440px;
+  margin-bottom: calc(-1 * var(--panel-pad));
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.text h3 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.text h3 a {
+  text-decoration: none;
+}
+
+/* Makes the whole panel open the project; the other links sit above it. */
+.text h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.meta {
+  color: var(--ink-subtle);
+  font-size: 14px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 15px;
+}
+
+.links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.links a {
+  position: relative;
+  z-index: 2;
+}
+
+.more {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.cover {
+  margin-top: auto;
+}
+
+.also {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: 8px 32px;
+  margin-top: 40px;
+}
+
+.also a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  justify-self: start;
+}
+
+.about {
+  display: grid;
+  gap: 48px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 12px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.rows,
+.skills {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-faint);
+  gap: 24px;
 }
 
-.footer a {
-  color: var(--ink-faint);
-}
-.footer a:hover {
-  color: var(--accent);
+.rows b,
+.skills dt {
+  color: var(--ink);
+  font-weight: 500;
 }
 
-@media print {
-  .section {
-    margin-top: 0.95rem;
+.rows p,
+.rows span {
+  color: var(--ink-subtle);
+  font-size: 15px;
+}
+
+.rows span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 4px 24px;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .projects,
+  .group,
+  .also,
+  .project[data-project="heritage-3d-scans"],
+  .project[data-project="teewangmai"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .footer {
-    display: none;
+  .hero {
+    padding-top: 48px;
+  }
+
+  .scan img {
+    height: min(56svh, 460px);
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    font-size: 17px;
+  }
+
+  .project[data-project="teewangmai"] .cover {
+    height: 320px;
+  }
+
+  .skills div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
